@@ -517,17 +517,25 @@ In een cv-installatie komen ze steeds samen voor. De ketel levert warmte (in kWh
 | Grootheid | Symbool | Eenheid | Voorbeeld |
 |---|---|---|---|
 | Temperatuur | T | °C of K | aanvoer 70 °C |
-| Temperatuurverschil | ΔT | K | 70 °C min 50 °C is 20 K |
+| Temperatuurverschil | ΔT | K (of °C) | 70 °C min 50 °C is 20 K |
 | Warmte (energie) | Q | J, kJ, MJ of kWh | 8,1 kWh |
 | Massa | m | kg | 100 liter water is ongeveer 100 kg |
-| Soortelijke warmte | c | kJ/(kg K) of Wh/(kg K) | water: 4,19 kJ/(kg K) |
+| Soortelijke warmte | c | kJ/(kg K) of Wh/(kg K) | water: 4,19 kJ/(kg K) = 1,163 Wh/(kg K) |
 | Vermogen | P | W of kW | 20 kW |
 
-Een verschil van 1 K is even groot als een verschil van 1 °C. Alleen het nulpunt van de schaal ligt anders: 0 °C is 273,15 K.
+##### Waarom 70 °C min 50 °C gewoon 20 K is
+
+Een verschil van 1 K is even groot als een verschil van 1 °C. Alleen het nulpunt van de schaal ligt anders: 0 °C is 273,15 K. Je zou dus denken dat je bij het omrekenen 273,15 moet optellen, en dat klopt ook, maar dan bij allebei de temperaturen. Aanvoer 70 °C is 343,15 K en retour 50 °C is 323,15 K. Het verschil is 343,15 - 323,15 = 20 K. De 273,15 valt dus weg. Daarom mag je een temperatuurverschil zowel in K als in °C opschrijven: 20 K en 20 °C verschil is hetzelfde. In formules en handleidingen zie je meestal K, zodat je meteen ziet dat het om een verschil gaat en niet om een temperatuur.
+
+Let op: dit geldt alleen voor een verschil. Een temperatuur zelf (70 °C) is natuurlijk niet 70 K.
+
+##### kWh is energie, kW is vermogen
+
+kWh klinkt als een vermogen, maar het is een energie-eenheid, net als joule. Eén kWh is 1 kW die 1 uur lang levert: 1000 W × 3600 s = 3.600.000 J = 3,6 MJ. Een ketel van 24 kW die 1 uur op vol vermogen draait, levert dus 24 kWh. Daarom mag je Q zowel in kJ als in kWh uitrekenen, je moet alleen omrekenen met de factor 3600 (of 3,6 voor kJ naar Wh).
 
 #### Hoeveel warmte kost het om water op te warmen?
 
-De soortelijke warmte c is de energie die je nodig hebt om 1 kg van een stof 1 K warmer te maken. Voor water rekenen we met c = 4,19 kJ/(kg K), dat is 1,163 Wh/(kg K), en met 1 liter = 1 kg. Dat zijn aannames: bij 70 tot 80 °C zit je er ongeveer 2 tot 3% naast, omdat warm water iets lichter is dan koud. Voor storingzoeken en advies is dat ruim goed genoeg.
+De soortelijke warmte c is de energie die je nodig hebt om 1 kg van een stof 1 K warmer te maken. Voor water rekenen we met c = 4,19 kJ/(kg K) (preciezer 4,186) en met 1 liter = 1 kg. Wil je meteen in Wh uitkomen, dan reken je c om: 1 Wh is 3,6 kJ, dus 4,186 / 3,6 = 1,163 Wh/(kg K). Danfoss gebruikt hetzelfde getal andersom in zijn radiatorformule: 0,86 is 1 / 1,163. Dat zijn aannames: bij 70 tot 80 °C zit je er ongeveer 2 tot 3% naast, omdat warm water iets lichter is dan koud. Voor storingzoeken en advies is dat ruim goed genoeg.
 
 > **Q = m × c × ΔT**
 > De warmte om water op te warmen is massa × soortelijke warmte × temperatuurstijging. Reken je met 1,163 Wh/(kg K), dan komt er meteen Wh uit: 1 liter water 1 K opwarmen kost ongeveer 1,16 Wh.
