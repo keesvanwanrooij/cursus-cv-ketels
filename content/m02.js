@@ -126,25 +126,29 @@ In een cv-installatie komen ze steeds samen voor. De ketel levert warmte (in kWh
 | Grootheid | Symbool | Eenheid | Voorbeeld |
 |---|---|---|---|
 | Temperatuur | T | °C of K | aanvoer 70 °C |
-| Temperatuurverschil | ΔT | K (of °C) | 70 °C min 50 °C is 20 K |
+| Temperatuurverschil | ΔT | K (of °C) | aanvoer 70 °C en retour 50 °C geeft ΔT = 20 K |
 | Warmte (energie) | Q | J, kJ, MJ of kWh | 8,1 kWh |
 | Massa | m | kg | 100 liter water is ongeveer 100 kg |
-| Soortelijke warmte | c | kJ/(kg K) of Wh/(kg K) | water: 4,19 kJ/(kg K) = 1,163 Wh/(kg K) |
+| Soortelijke warmte | c | kJ/(kg K) of Wh/(kg K) | water: 4,19 kJ/(kg K) |
 | Vermogen | P | W of kW | 20 kW |
 
-### Waarom 70 °C min 50 °C gewoon 20 K is
+## Van graden naar kelvin
 
-Een verschil van 1 K is even groot als een verschil van 1 °C. Alleen het nulpunt van de schaal ligt anders: 0 °C is 273,15 K. Je zou dus denken dat je bij het omrekenen 273,15 moet optellen, en dat klopt ook, maar dan bij allebei de temperaturen. Aanvoer 70 °C is 343,15 K en retour 50 °C is 323,15 K. Het verschil is 343,15 - 323,15 = 20 K. De 273,15 valt dus weg. Daarom mag je een temperatuurverschil zowel in K als in °C opschrijven: 20 K en 20 °C verschil is hetzelfde. In formules en handleidingen zie je meestal K, zodat je meteen ziet dat het om een verschil gaat en niet om een temperatuur.
+Een temperatuur in °C reken je om naar kelvin door er 273,15 bij op te tellen. Water van 70 °C is dus 343,15 K en water van 50 °C is 323,15 K.
 
-Let op: dit geldt alleen voor een verschil. Een temperatuur zelf (70 °C) is natuurlijk niet 70 K.
+Bij een temperatuurverschil tel je bij allebei de temperaturen 273,15 op. Daardoor valt dat getal bij het aftrekken weer weg: 343,15 - 323,15 = 20 K. Een verschil van 20 °C is dus precies even groot als 20 K. In formules en handleidingen staat een temperatuurverschil meestal in K.
 
-### kWh is energie, kW is vermogen
+## Van kW naar kWh
 
-kWh klinkt als een vermogen, maar het is een energie-eenheid, net als joule. Eén kWh is 1 kW die 1 uur lang levert: 1000 W × 3600 s = 3.600.000 J = 3,6 MJ. Een ketel van 24 kW die 1 uur op vol vermogen draait, levert dus 24 kWh. Daarom mag je Q zowel in kJ als in kWh uitrekenen, je moet alleen omrekenen met de factor 3600 (of 3,6 voor kJ naar Wh).
+kW is vermogen, dus hoeveel energie er per seconde wordt geleverd. kWh is energie en dat is het vermogen maal de tijd. Een ketel die 1 uur lang 24 kW levert, geeft in dat uur 24 kWh aan het cv-water.
+
+1 kW is 1 kJ per seconde en een uur heeft 3600 seconden. Daarom is 1 kWh gelijk aan 3600 kJ of 3,6 MJ. Je kunt Q dus uitrekenen in kJ en daarna door 3600 delen om op kWh uit te komen.
 
 ## Hoeveel warmte kost het om water op te warmen?
 
-De soortelijke warmte c is de energie die je nodig hebt om 1 kg van een stof 1 K warmer te maken. Voor water rekenen we met c = 4,19 kJ/(kg K) (preciezer 4,186) en met 1 liter = 1 kg. Wil je meteen in Wh uitkomen, dan reken je c om: 1 Wh is 3,6 kJ, dus 4,186 / 3,6 = 1,163 Wh/(kg K). Danfoss gebruikt hetzelfde getal andersom in zijn radiatorformule: 0,86 is 1 / 1,163. Dat zijn aannames: bij 70 tot 80 °C zit je er ongeveer 2 tot 3% naast, omdat warm water iets lichter is dan koud. Voor storingzoeken en advies is dat ruim goed genoeg.
+De soortelijke warmte c is de energie die je nodig hebt om 1 kg van een stof 1 K warmer te maken. Voor water is dat 4,186 kJ/(kg K) en afgerond rekenen we met 4,19. Omdat 1 Wh gelijk is aan 3,6 kJ is dat in Wh: 4,186 / 3,6 = 1,163 Wh/(kg K). Dat getal kom je in de praktijk steeds tegen, want daarmee komt er meteen Wh uit je som. Danfoss rekent met 0,86 en dat is hetzelfde getal omgedraaid (1 / 1,163).
+
+We rekenen ook met 1 liter water = 1 kg. Dat zijn allebei aannames: bij 70 tot 80 °C zit je er ongeveer 2 tot 3% naast, omdat warm water iets lichter is dan koud. Voor storingzoeken en advies is dat ruim goed genoeg.
 
 !!! kern Q = m × c × ΔT
 De warmte om water op te warmen is massa × soortelijke warmte × temperatuurstijging. Reken je met 1,163 Wh/(kg K), dan komt er meteen Wh uit: 1 liter water 1 K opwarmen kost ongeveer 1,16 Wh.
@@ -228,8 +232,8 @@ Niet alle warmte zie je terug op een thermometer. Als waterdamp in het rookgas c
     { voor: `Hoe bereken je het debiet van het cv-water uit vermogen en ΔT?`, achter: `Debiet (l/h) = vermogen (W) / (1,163 × ΔT). Bijvoorbeeld 20 kW bij ΔT = 20 K geeft ongeveer 860 l/h.` },
     { voor: `Wat gebeurt er bij gelijk vermogen met het debiet als ΔT tussen aanvoer en retour groter wordt?`, achter: `Het debiet wordt kleiner: debiet en ΔT zijn omgekeerd evenredig.` },
     { voor: `Is een temperatuurverschil van 1 K groter dan een verschil van 1 °C?`, achter: `Nee, ze zijn even groot. Alleen het nulpunt verschilt: 0 °C is 273,15 K.` },
-    { voor: `Aanvoer 70 °C, retour 50 °C. Is ΔT dan 20 K, of moet je nog 273,15 meerekenen?`, achter: `Gewoon 20 K. In kelvin is het 343,15 - 323,15 = 20 K: de 273,15 zit in allebei en valt weg. Een verschil van 20 °C is hetzelfde als 20 K.` },
-    { voor: `Is kWh een vermogen of een energie?`, achter: `Energie. 1 kWh = 1 kW gedurende 1 uur = 3.600.000 J = 3,6 MJ. kW is het vermogen.` },
+    { voor: `Aanvoer 70 °C en retour 50 °C. Hoe groot is ΔT in kelvin?`, achter: `20 K. In kelvin is het 343,15 - 323,15 = 20 K, want de 273,15 valt bij het aftrekken weg.` },
+    { voor: `Wat is het verschil tussen kW en kWh?`, achter: `kW is vermogen en kWh is energie. 1 kWh is 1 kW gedurende 1 uur, dat is 3600 kJ of 3,6 MJ.` },
     { voor: `Wat is latente warmte bij een HR-ketel?`, achter: `Warmte die vrijkomt als waterdamp in het rookgas condenseert, zonder dat de temperatuur verandert. Ongeveer 10% van de verbrandingswarmte (Hs).` }
   ],
   bronnen: ['HYD-22', 'HYD-23', 'HYD-01', 'REN-20', 'REN-11', 'REN-13', 'REN-04', 'KET-21', 'KET-28', 'GAS-04', 'INR-30']
